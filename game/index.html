@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrong Wiring — same scene, different connections</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <h1>Wrong Wiring</h1>
+    <p>Same scene, different connections — a spot-the-difference hunt where nothing moves, only the wiring changes.</p>
+  </div>
+  <div id="hud">
+    <div id="counterBox">
+      <div id="counter">0 found · 7 to go</div>
+      <div id="totalCounter">0 / 35 links re-traced</div>
+    </div>
+    <div id="clockBox">
+      <div id="clock">2:30</div>
+      <div id="timeTrack"><div id="timeBar"></div></div>
+    </div>
+    <div id="score">Score 0</div>
+  </div>
+</header>
+
+<nav id="controls">
+  <div id="sceneTabs" role="tablist" aria-label="Scenes">
+    <button class="sceneTab" type="button">1</button>
+    <button class="sceneTab" type="button">2</button>
+    <button class="sceneTab" type="button">3</button>
+    <button class="sceneTab" type="button">4</button>
+    <button class="sceneTab" type="button">5</button>
+  </div>
+  <div id="sceneText">
+    <strong id="sceneName">1. Harbor Dawn</strong>
+    <span id="sceneIntro"></span>
+  </div>
+  <div id="buttons">
+    <button id="hintBtn" type="button">Hint (3 left)</button>
+    <button id="restartBtn" type="button">Restart scene</button>
+    <button id="soundBtn" type="button">Sound on</button>
+  </div>
+</nav>
+
+<main id="stage">
+  <figure class="panelWrap">
+    <canvas id="panelA" width="600" height="540"></canvas>
+    <figcaption>BEFORE — wired right</figcaption>
+  </figure>
+  <figure class="panelWrap">
+    <canvas id="panelB" width="600" height="540"></canvas>
+    <figcaption>AFTER — seven links re-routed</figcaption>
+  </figure>
+  <div id="overlay" hidden>
+    <div id="overlayCard">
+      <div id="overlayStars">★★★</div>
+      <h2 id="overlayTitle">Rewired!</h2>
+      <p id="overlayText"></p>
+      <button id="nextBtn" type="button">Next scene →</button>
+    </div>
+  </div>
+</main>
+
+<p id="message" role="status"></p>
+<footer id="howto">
+  <strong>How to play:</strong> every object sits in exactly the same place in both pictures.
+  The only changes are connections — a rope, bridge, pipe, cable or light string that now joins a
+  different thing. Click the changed link (its middle or its swapped end) in either picture.
+  Wrong clicks cost 5 seconds. Keys: arrows/WASD move the ring, Enter guesses, H hints, R restarts, 1–5 switch scene.
+</footer>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
